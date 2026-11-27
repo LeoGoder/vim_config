@@ -13,7 +13,6 @@ set softtabstop=4
 set expandtab
 
 set scrolloff=10
-set cursorline
 set hlsearch
 
 autocmd FileType c,make,go setlocal noexpandtab
@@ -25,6 +24,9 @@ highlight LineNr ctermfg=DarkGray guifg=DarkGray
 
 let mapleader = " "
 nnoremap <leader>e :Explore<CR>
+
+" netrw style: tree
+let g:netrw_liststyle = 3   " 0=thin 1=long 2=wide 3=tree
 
 " move block of code
 vnoremap J :m '>+1<CR>gv=gv
@@ -44,8 +46,9 @@ vnoremap > >gv
 
 nnoremap <silent> <leader>h :nohlsearch<CR>
 
-if (has("termguicolors") && has("zaibatsu"))
+if (has("termguicolors") && !empty(globpath(&runtimepath, "colors/zaibatsu.*")))
     set termguicolors
+    set cursorline
     autocmd ColorScheme * for g in ['Normal','NonText','NormalNC','netrwDir','EndOfBuffer','SignColumn'] | exec 'hi' g 'guibg=NONE ctermbg=NONE' | endfor
     colorscheme  zaibatsu
 endif
